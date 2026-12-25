@@ -54,7 +54,7 @@ export default function Blog() {
             استكشف <span className="gradient-text">مقالاتنا</span>
           </h1>
           <p className="mx-auto mt-4 max-w-2xl text-xl leading-relaxed text-neutral-400">
-            اكتشف الدروس والرؤى وأفضل الممارسات للتطوير الحديث
+            مقالات ودروس في التصوير: تقنيات، معدات، وإضاءة
           </p>
         </div>
       </section>
