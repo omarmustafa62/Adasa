@@ -11,6 +11,12 @@ export const categoryCounts = posts.reduce((counts, post) => {
 
 export const siteInfo = postsData.siteInfo
 
+export const stats = {
+  posts: posts.length,
+  categories: categories.length,
+  authors: new Set(posts.map((post) => post.author.name)).size,
+}
+
 export function formatDate(date) {
   return new Intl.DateTimeFormat('ar-EG', {
     day: 'numeric',
