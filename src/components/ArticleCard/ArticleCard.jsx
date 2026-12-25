@@ -13,7 +13,7 @@ export default function ArticleCard({ post, view = "grid" }) {
     >
       <Link
         to={`/blog/${post.slug}`}
-        className={`img-zoom relative block ${isList ? "md:w-80 md:shrink-0" : ""}`}
+        className={`relative block ${isList ? "md:w-80 md:shrink-0" : ""}`}
       >
         <div className={`relative overflow-hidden ${isList ? "h-52 md:h-full md:min-h-52" : "h-52"}`}>
           <img
