@@ -1,9 +1,7 @@
 import { Link } from "react-router-dom";
 import Icon from "../Icon/Icon";
 import NewsletterForm from "../NewsletterForm/NewsletterForm";
-import { siteInfo } from "../../data/posts";
-
-const categories = ["إضاءة", "بورتريه", "مناظر طبيعية", "تقنيات"];
+import { categories, siteInfo } from "../../data/posts";
 
 export default function Footer() {
   return (
@@ -50,9 +48,9 @@ export default function Footer() {
           <h3 className="mb-4 font-black text-white">التصنيفات</h3>
           <ul className="space-y-3 text-zinc-400">
             {categories.map((category) => (
-              <li key={category}>
-                <Link className="hover:text-orange-500" to={`/blog?category=${category}`}>
-                  {category}
+              <li key={category.name}>
+                <Link className="hover:text-orange-500" to={`/blog?category=${category.name}`}>
+                  {category.name}
                 </Link>
               </li>
             ))}
