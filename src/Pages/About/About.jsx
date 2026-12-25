@@ -1,12 +1,11 @@
 import { Link } from "react-router-dom";
-import { posts } from "../../data/posts";
+import { posts, stats, formatNumber } from "../../data/posts";
 import Icon from "../../components/Icon/Icon";
 
-const stats = [
-  { icon: "users", value: "+2 مليون", label: "قارئ شهرياً" },
-  { icon: "newspaper", value: "+500", label: "مقالة منشورة" },
-  { icon: "pencil", value: "+50", label: "كاتب خبير" },
-  { icon: "book", value: "+15", label: "تصنيف" },
+const statCards = [
+  { icon: "newspaper", value: formatNumber(stats.posts), label: "مقالة منشورة" },
+  { icon: "folder", value: formatNumber(stats.categories), label: "تصنيف" },
+  { icon: "pencil", value: formatNumber(stats.authors), label: "كاتب" },
 ];
 
 const values = [
@@ -37,8 +36,8 @@ export default function About() {
           مدونة متخصصة في فن التصوير الفوتوغرافي، نشارك معكم أسرار المحترفين ونصائح عملية لتطوير مهاراتكم. نحن شغوفون بمشاركة المعرفة ومساعدة المصورين على تنمية مهاراتهم من خلال محتوى عالي الجودة.
           </p>
 
-        <div className="mx-auto mt-8 grid max-w-[800px] grid-cols-2 gap-3 md:grid-cols-4">
-          {stats.map((stat) => (
+        <div className="mx-auto mt-8 grid max-w-[800px] grid-cols-3 gap-3">
+          {statCards.map((stat) => (
             <div key={stat.label} className="flex h-[126px] flex-col items-center justify-center rounded-[22px] border border-white/[0.08] bg-[#141414] px-3">
               <Icon name={stat.icon} className="mb-2 h-6 w-6 text-orange-500" />
               <p className="text-2xl font-black text-amber-500">{stat.value}</p>

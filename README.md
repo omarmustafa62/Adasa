@@ -64,7 +64,7 @@ Everything shown on the site comes from `src/data/posts.json`: 28 articles, 5 ca
 
 Two things are worth knowing before clicking around:
 
-- The newsletter forms on the home page and in the footer are presentational. They have no submit handler and nothing is sent anywhere.
+- The newsletter forms on the home page and in the footer validate the email in the browser and confirm it on the page. There is no backend, so no address is stored or sent anywhere.
 - Article images and author avatars are hosted on Unsplash, so they need an internet connection to load.
 
 ## Notes

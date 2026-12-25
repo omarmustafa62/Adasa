@@ -3,7 +3,8 @@ import Hero from "../../components/Hero/Hero";
 import SectionHeader from "../../components/SectionHeader/SectionHeader";
 import ArticleCard from "../../components/ArticleCard/ArticleCard";
 import Icon from "../../components/Icon/Icon";
-import { posts, categories, formatDate } from "../../data/posts";
+import NewsletterForm from "../../components/NewsletterForm/NewsletterForm";
+import { posts, categories, categoryCounts, formatDate, formatNumber } from "../../data/posts";
 
 const categoryIcons = {
   إضاءة: "light",
@@ -83,7 +84,7 @@ export default function Home() {
                   <Icon name={categoryIcons[category.name] || "camera"} className="h-6 w-6" />
                 </span>
                 <h3 className="font-black text-white">{category.name}</h3>
-                <p className="mt-1 text-sm text-zinc-500">{category.count} مقالة</p>
+                <p className="mt-1 text-sm text-zinc-500">{formatNumber(categoryCounts[category.name] ?? 0)} مقالة</p>
               </Link>
             );
           })}
@@ -113,17 +114,8 @@ export default function Home() {
             احصل على نصائح التصوير الحصرية ودروس جديدة مباشرة في بريدك الإلكتروني
           </p>
 
-          <form className="mx-auto mt-7 flex max-w-lg overflow-hidden rounded-full border border-white/10 bg-zinc-950 p-1">
-            <input
-              type="email"
-              placeholder="أدخل بريدك الإلكتروني"
-              className="min-w-0 flex-1 bg-transparent px-4 text-white outline-none placeholder:text-zinc-500"
-            />
-            <button className="rounded-full bg-orange-500 px-6 py-3 font-black text-white hover:bg-orange-400">
-              اشترك الآن
-            </button>
-          </form>
-          <p className="mt-5 text-sm text-zinc-400">انضم لـ +10,000 مصور · بدون إزعاج، إلغاء الاشتراك في أي وقت</p>
+          <NewsletterForm variant="inline" />
+          <p className="mt-3 text-sm text-zinc-400">نسخة تجريبية: الفورم بيتحقق من البريد بس، ومفيش رسائل بتتبعت.</p>
         </div>
       </section>
     </main>

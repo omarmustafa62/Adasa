@@ -1,5 +1,7 @@
 import { Link } from "react-router-dom";
 import Icon from "../Icon/Icon";
+import NewsletterForm from "../NewsletterForm/NewsletterForm";
+import { siteInfo } from "../../data/posts";
 
 const categories = ["إضاءة", "بورتريه", "مناظر طبيعية", "تقنيات"];
 
@@ -16,14 +18,22 @@ export default function Footer() {
             مدونة متخصصة في فن التصوير الفوتوغرافي، نشارك معكم أسرار المحترفين ونصائح عملية لتطوير مهاراتكم.
           </p>
           <div className="mt-5 flex gap-2">
-            {["twitter", "github", "linkedin"].map((name) => (
-              <span key={name} className="flex h-10 w-10 items-center justify-center rounded-xl border border-[#262626] bg-[#161616] text-neutral-500 transition hover:border-transparent hover:bg-gradient-to-br hover:from-orange-500 hover:to-orange-600 hover:text-white">
-                <Icon name={name} className="h-5 w-5" />
-              </span>
+            {[
+              { icon: "github", label: "GitHub", href: siteInfo.social.github },
+              { icon: "linkedin", label: "LinkedIn", href: siteInfo.social.linkedin },
+              { icon: "link", label: "Portfolio", href: siteInfo.social.portfolio },
+            ].map((item) => (
+              <a
+                key={item.icon}
+                href={item.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={item.label}
+                className="flex h-10 w-10 items-center justify-center rounded-xl border border-[#262626] bg-[#161616] text-neutral-500 transition hover:border-transparent hover:bg-gradient-to-br hover:from-orange-500 hover:to-orange-600 hover:text-white"
+              >
+                <Icon name={item.icon} className="h-5 w-5" />
+              </a>
             ))}
-            <span className="flex h-10 w-10 items-center justify-center rounded-xl border border-[#262626] bg-[#161616] text-neutral-500 transition hover:border-transparent hover:bg-gradient-to-br hover:from-orange-500 hover:to-orange-600 hover:text-white">
-              <Icon name="youtube" className="h-5 w-5" />
-            </span>
           </div>
         </div>
 
@@ -51,17 +61,8 @@ export default function Footer() {
 
         <div>
           <h3 className="mb-4 font-black text-white">ابقى على اطلاع</h3>
-          <p className="mb-4 leading-7 text-zinc-400">اشترك للحصول على أحدث المقالات والتحديثات.</p>
-          <form className="space-y-3">
-            <input
-              type="email"
-              placeholder="أدخل بريدك الإلكتروني"
-              className="w-full rounded-xl border border-white/10 bg-zinc-900 px-4 py-3 text-white outline-none placeholder:text-zinc-500"
-            />
-            <button className="w-full rounded-xl bg-orange-500 px-5 py-3 font-black text-white hover:bg-orange-400">
-              اشترك
-            </button>
-          </form>
+          <p className="mb-4 leading-7 text-zinc-400">نسخة تجريبية: الفورم بيتحقق من البريد بس.</p>
+          <NewsletterForm variant="stacked" />
         </div>
       </div>
 

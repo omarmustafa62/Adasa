@@ -1,11 +1,11 @@
 import { Link } from "react-router-dom";
 import Icon from "../Icon/Icon";
+import { stats, formatNumber } from "../../data/posts";
 
-const stats = [
-  { icon: "newspaper", value: "+50", label: "مقالة" },
-  { icon: "users", value: "+10ألف", label: "قارئ" },
-  { icon: "folder", value: "4", label: "تصنيفات" },
-  { icon: "pencil", value: "6", label: "كاتب" },
+const statCards = [
+  { icon: "newspaper", value: formatNumber(stats.posts), label: "مقالة" },
+  { icon: "folder", value: formatNumber(stats.categories), label: "تصنيف" },
+  { icon: "pencil", value: formatNumber(stats.authors), label: "كاتب" },
 ];
 
 export default function Hero() {
@@ -49,8 +49,8 @@ export default function Hero() {
             </Link>
           </div>
 
-          <div className="mx-auto grid max-w-3xl grid-cols-2 gap-4 md:grid-cols-4">
-            {stats.map((stat) => (
+          <div className="mx-auto grid max-w-3xl grid-cols-3 gap-3 md:gap-4">
+            {statCards.map((stat) => (
               <div key={stat.label} className="glass-card p-4 transition-transform duration-300 hover:scale-105">
                 <Icon name={stat.icon} className="mb-1 h-6 w-6 text-orange-500" />
                 <p className="gradient-text text-2xl font-bold md:text-3xl">{stat.value}</p>
